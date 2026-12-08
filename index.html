@@ -108,6 +108,7 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#hero" class="nav-link active">Home</a></li>
         <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#journey" class="nav-link">Journey</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#projects" class="nav-link">Projects</a></li>
         <li><a href="#contact-block" class="nav-link">Contact</a></li>
@@ -160,6 +161,7 @@
     <ul class="mobile-nav-links">
       <li><a href="#hero" class="mobile-link">Home</a></li>
       <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#journey" class="mobile-link">Journey</a></li>
       <li><a href="#skills" class="mobile-link">Skills</a></li>
       <li><a href="#projects" class="mobile-link">Projects</a></li>
       <li><a href="#contact-block" class="mobile-link">Contact</a></li>
@@ -176,6 +178,21 @@
       <button class="btn-primary mobile-cta-btn" id="mobileHireBtn">Hire Me ↗</button>
     </div>
   </div>
+
+  <!-- Interactive Hanging Pull-Cord Ambient Glow Toggle -->
+  <div class="pull-cord-anchor" id="pullCordAnchor">
+    <button class="pull-cord-btn" id="pullCordBtn" type="button" aria-pressed="false" aria-label="Toggle ambient spotlight glow mode" title="Pull to toggle Ambient Glow">
+      <span class="pull-cord-mount" aria-hidden="true"></span>
+      <span class="pull-cord-string" aria-hidden="true"></span>
+      <span class="pull-cord-knob" aria-hidden="true">
+        <span class="pull-cord-led"></span>
+      </span>
+      <span class="pull-cord-tooltip" id="pullCordTooltip">Glow: Off</span>
+    </button>
+  </div>
+
+  <!-- Ambient Spotlight Overlay (Toggled by Pull-Cord) -->
+  <div class="ambient-glow-overlay" id="ambientGlowOverlay" aria-hidden="true"></div>
 
   <!-- Scroll Prompt Hint -->
   <div class="scroll-hint" id="scrollHint">
@@ -201,6 +218,24 @@
             Hi, I’m <span class="highlight-purple">Ommraj</span><br>
             I build modern websites & digital experiences.
           </h1>
+
+          <!-- Hero Glassmorphic Vertical Slot-Roller Role Pill -->
+          <div class="role-roller-wrap" id="roleRollerWrap">
+            <div class="role-roller-pill" id="roleRollerPill" role="button" tabindex="0" aria-label="Cycle developer role" title="Click to switch role">
+              <span class="role-roller-prefix">I am a</span>
+              <span class="role-roller-divider" aria-hidden="true"></span>
+              <div class="role-roller-window" aria-live="polite">
+                <div class="role-roller-track" id="roleRollerTrack">
+                  <span class="role-roller-item">Full-Stack Developer</span>
+                  <span class="role-roller-item">React &amp; Frontend Dev</span>
+                  <span class="role-roller-item">AI &amp; Python Builder</span>
+                  <span class="role-roller-item">RajVerse Creator</span>
+                  <span class="role-roller-item" aria-hidden="true">Full-Stack Developer</span>
+                </div>
+              </div>
+              <span class="role-roller-counter" id="roleRollerCounter">01 / 04</span>
+            </div>
+          </div>
 
           <p class="hero-desc">
             I’m Ommraj, an aspiring web developer passionate about creating modern,
@@ -436,6 +471,89 @@
               <span class="stat-text">Learning Focus</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5 JOURNEY / MILESTONE TIMELINE SECTION -->
+    <section class="section-container journey-section" id="journey">
+      <div class="journey-grid">
+        <!-- Left Sticky Column -->
+        <div class="journey-sticky-col">
+          <div class="section-tag-badge">
+            <span>JOURNEY &amp; MILESTONES</span>
+          </div>
+          <h2 class="journey-headline">Let's go back in time.</h2>
+          <p class="journey-subtext">
+            A snapshot of my engineering education, internships, and competitive hackathon milestones in Bhubaneswar.
+          </p>
+
+          <div class="journey-year-display" aria-live="polite">
+            <span class="journey-year-label">ACTIVE ERA</span>
+            <div class="journey-year-viewport">
+              <span class="journey-year-number" id="journeyActiveYear">2026</span>
+            </div>
+            <div class="journey-year-dots" aria-hidden="true">
+              <span class="journey-dot active" data-year="2026"></span>
+              <span class="journey-dot" data-year="2025"></span>
+              <span class="journey-dot" data-year="2024"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Timeline Column -->
+        <div class="journey-timeline-col">
+          <div class="journey-spine" aria-hidden="true"></div>
+
+          <!-- Milestone 1: 2026 -->
+          <article class="journey-card is-active" data-year="2026">
+            <div class="journey-node" aria-hidden="true"></div>
+            <div class="journey-card-header">
+              <span class="journey-period-pill">2026</span>
+              <span class="journey-location">Bhubaneswar, Odisha</span>
+            </div>
+            <h3 class="journey-role">Full-Stack Development Intern</h3>
+            <p class="journey-org">Odisha Computer Application Center (OCAC)</p>
+            <p class="journey-desc">
+              Building production-ready web interfaces, RESTful workflows, and full-stack modules at OCAC while collaborating on real-world public-sector digital initiatives.
+            </p>
+            <div class="journey-highlight-box">
+              <span class="journey-highlight-badge">HACKATHON</span>
+              <span><strong>SIH 2026 Internal Hackathon</strong> — Participant &amp; solution builder tackling civic and software engineering problem statements.</span>
+            </div>
+          </article>
+
+          <!-- Milestone 2: 2025 - Present -->
+          <article class="journey-card" data-year="2025">
+            <div class="journey-node" aria-hidden="true"></div>
+            <div class="journey-card-header">
+              <span class="journey-period-pill">2025 – Present</span>
+              <span class="journey-location">Bhubaneswar, Odisha</span>
+            </div>
+            <h3 class="journey-role">B.Tech in Computer Science &amp; Engineering</h3>
+            <p class="journey-org">Nalanda Institute of Technology, Bhubaneswar</p>
+            <p class="journey-desc">
+              Pursuing undergraduate Computer Science engineering with a strong academic record of <strong>8.5 CGPA</strong>, focused on data structures, web architecture, AI tooling, and building the RajVerse app ecosystem.
+            </p>
+            <div class="journey-highlight-box">
+              <span class="journey-highlight-badge">HONOR</span>
+              <span><strong>Medha_Manthan 1.0</strong> — Top Shortlisted Team for innovative technical prototyping and presentation.</span>
+            </div>
+          </article>
+
+          <!-- Milestone 3: 2022 - 2024 -->
+          <article class="journey-card" data-year="2024">
+            <div class="journey-node" aria-hidden="true"></div>
+            <div class="journey-card-header">
+              <span class="journey-period-pill">2022 – 2024</span>
+              <span class="journey-location">Bhubaneswar, Odisha</span>
+            </div>
+            <h3 class="journey-role">Higher Secondary (11th &amp; 12th)</h3>
+            <p class="journey-org">BJB Higher Secondary School, Bhubaneswar</p>
+            <p class="journey-desc">
+              Completed Higher Secondary Science education at one of Odisha's premier institutions, building a solid analytical foundation in Mathematics, Physics, and Computer Science.
+            </p>
+          </article>
         </div>
       </div>
     </section>
@@ -862,18 +980,120 @@
             </a>
           </div>
         </div>
+
+        <!-- Card 3: Interactive Fan-Out Certificates Folder -->
+        <div class="bottom-card certificates-card">
+          <div class="cert-card-top">
+            <span class="card-subtitle">CREDENTIALS</span>
+            <span class="cert-count-pill">4 Certificates</span>
+          </div>
+          <h3 class="card-headline">Certificates</h3>
+          <p class="card-text">Hover to fan out verified cloud &amp; web credentials, or click any tab to inspect.</p>
+
+          <div class="cert-folder-stage" id="certFolderStage">
+            <div class="cert-folder-back" aria-hidden="true">
+              <span class="cert-folder-tab-lip">VERIFIED</span>
+            </div>
+
+            <div class="cert-fan-stack">
+              <button type="button" class="cert-sheet cert-sheet-1" data-cert-index="0" aria-label="Preview Microsoft Azure Fundamentals certificate">
+                <span class="cert-sheet-issuer">Microsoft</span>
+                <span class="cert-sheet-title">Microsoft Azure Fundamentals</span>
+              </button>
+              <button type="button" class="cert-sheet cert-sheet-2" data-cert-index="1" aria-label="Preview Google Cloud Data Analytics certificate">
+                <span class="cert-sheet-issuer">Google Cloud</span>
+                <span class="cert-sheet-title">Google Cloud Data Analytics</span>
+              </button>
+              <button type="button" class="cert-sheet cert-sheet-3" data-cert-index="2" aria-label="Preview Oracle Cloud Essentials certificate">
+                <span class="cert-sheet-issuer">Oracle</span>
+                <span class="cert-sheet-title">Oracle Cloud Essentials</span>
+              </button>
+              <button type="button" class="cert-sheet cert-sheet-4" data-cert-index="3" aria-label="Preview Introduction to HTML certificate">
+                <span class="cert-sheet-issuer">Web Foundations</span>
+                <span class="cert-sheet-title">Introduction to HTML</span>
+              </button>
+            </div>
+
+            <div class="cert-folder-front" aria-hidden="true">
+              <div class="cert-folder-front-inner">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Certificates</span>
+              </div>
+              <span class="cert-folder-count-mini">4 files</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 6. FOOTER -->
+    <!-- 6. EDITORIAL FOOTER -->
     <footer class="footer-bar">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <img src="assets/logo.png" alt="Ommraj Logo" class="footer-logo-img">
-          <span class="footer-brand-name">Ommraj <span style="color: var(--accent-purple); font-weight: 500;">/ RajVerse</span></span>
+      <div class="footer-editorial-inner">
+        <div class="footer-columns">
+          <!-- Brand & Live IST Clock -->
+          <div class="footer-col footer-brand-col">
+            <div class="footer-brand">
+              <img src="assets/logo.png" alt="Ommraj Logo" class="footer-logo-img">
+              <span class="footer-brand-name">Ommraj <span style="color: var(--accent-purple); font-weight: 500;">/ RajVerse</span></span>
+            </div>
+            <p class="footer-tagline">
+              Crafting responsive, offline-first web applications, interactive interfaces, and the RajVerse ecosystem from Bhubaneswar, India.
+            </p>
+            <div class="footer-clock-pill" id="footerClockPill" title="Live Indian Standard Time (IST)">
+              <span class="clock-live-dot" aria-hidden="true"></span>
+              <span class="clock-city">Bhubaneswar, IST</span>
+              <span class="clock-sep">•</span>
+              <span class="clock-time" id="istClockTime">--:--:-- IST</span>
+            </div>
+          </div>
+
+          <!-- Projects Column -->
+          <div class="footer-col">
+            <h4 class="footer-col-title">PROJECTS</h4>
+            <ul class="footer-col-list">
+              <li><a href="https://rajverse-fit.vercel.app/" target="_blank" rel="noopener noreferrer">RajFit Workout Tracker ↗</a></li>
+              <li><a href="https://rajverse-sync.vercel.app/" target="_blank" rel="noopener noreferrer">RajVerse Sync Kanban ↗</a></li>
+              <li><a href="https://swasthya-setu-maa-app.vercel.app/" target="_blank" rel="noopener noreferrer">Swasthya Setu Maa ↗</a></li>
+              <li><a href="#projects">Quantum Robotics</a></li>
+            </ul>
+          </div>
+
+          <!-- Navigate Column -->
+          <div class="footer-col">
+            <h4 class="footer-col-title">NAVIGATE</h4>
+            <ul class="footer-col-list">
+              <li><a href="#hero">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#journey">Journey</a></li>
+              <li><a href="#skills">Skills</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="./assets/Ommraj_Nayak_CV.pdf" target="_blank" rel="noopener noreferrer" download="Ommraj_Nayak_CV.pdf">Download CV</a></li>
+            </ul>
+          </div>
+
+          <!-- Social Column -->
+          <div class="footer-col">
+            <h4 class="footer-col-title">SOCIAL</h4>
+            <ul class="footer-col-list">
+              <li><a href="https://github.com/Ommraj-lang" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+              <li><a href="https://linkedin.com/in/ommraj-nayak-4b4ba2417" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+              <li><a href="https://twitter.com/ommrajnayak" target="_blank" rel="noopener noreferrer">Twitter / X ↗</a></li>
+              <li><a href="https://www.instagram.com/ommraj.lifestyle01?utm_source=ig_web_button_share_sheet&amp;knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+              <li><a href="mailto:nayakommraj7205@gmail.com">Email</a></li>
+            </ul>
+          </div>
         </div>
-        <p>© 2026 Ommraj Nayak • RajVerse. All rights reserved.</p>
-        <p class="footer-credit">Made with <span class="heart">❤️</span> by Ommraj Nayak</p>
+
+        <div class="footer-bottom-row">
+          <p class="footer-copy">© 2026 Ommraj Nayak • RajVerse. All rights reserved.</p>
+          <p class="footer-credit">Made with <span class="heart">❤️</span> by Ommraj Nayak</p>
+          <button type="button" class="btn-back-to-top" id="backToTopBtn" aria-label="Scroll back to top">
+            <span>Back to top</span>
+            <span class="back-top-arrow" aria-hidden="true">↑</span>
+          </button>
+        </div>
       </div>
     </footer>
   </main>
@@ -952,6 +1172,14 @@
             <div class="cmd-item-text">
               <span class="cmd-title">About Ommraj</span>
               <span class="cmd-sub">Bio, experience, and development passion</span>
+            </div>
+            <kbd class="cmd-jump-key">↵</kbd>
+          </li>
+          <li class="cmd-item" data-action="nav" data-target="#journey" tabindex="0">
+            <span class="cmd-icon">⏳</span>
+            <div class="cmd-item-text">
+              <span class="cmd-title">Journey &amp; Timeline</span>
+              <span class="cmd-sub">OCAC Internship, SIH 2026, NIT Bhubaneswar &amp; BJB milestones</span>
             </div>
             <kbd class="cmd-jump-key">↵</kbd>
           </li>
@@ -1048,6 +1276,53 @@
             <span>GitHub Repository</span>
           </a>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Certificate Preview Modal -->
+  <div class="cert-modal-backdrop" id="certPreviewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="cert-modal-dialog">
+      <button type="button" class="modal-close-btn" id="closeCertModalBtn" aria-label="Close certificate preview">&times;</button>
+      <div class="cert-modal-top-bar">
+        <span class="section-tag-badge" id="certModalCategory">CLOUD COMPUTING</span>
+        <span class="cert-modal-counter" id="certModalCounter">01 / 04</span>
+      </div>
+
+      <div class="cert-preview-frame" id="certPreviewFrame">
+        <div class="cert-preview-glow" aria-hidden="true"></div>
+        <div class="cert-preview-inner">
+          <div class="cert-preview-issuer-row">
+            <span class="cert-issuer-emblem" id="certModalEmblem">AZ</span>
+            <div>
+              <span class="cert-preview-label">VERIFIED CREDENTIAL</span>
+              <p class="cert-preview-issuer" id="certModalIssuer">Microsoft</p>
+            </div>
+          </div>
+
+          <h3 class="cert-modal-title" id="certModalTitle">Microsoft Azure Fundamentals</h3>
+          <p class="cert-modal-recipient">Awarded to <strong>Ommraj Nayak</strong></p>
+          <p class="cert-modal-desc" id="certModalDesc">
+            Foundational knowledge of cloud concepts, core Azure services, security, privacy, compliance, and trust.
+          </p>
+
+          <div class="cert-modal-tags" id="certModalTags"></div>
+        </div>
+      </div>
+
+      <div class="cert-modal-controls">
+        <button type="button" class="btn-secondary cert-nav-btn" id="certPrevBtn" aria-label="Previous certificate">
+          <span>← Prev</span>
+        </button>
+        <div class="cert-modal-dots" id="certModalDots" aria-hidden="true">
+          <span class="cert-dot active"></span>
+          <span class="cert-dot"></span>
+          <span class="cert-dot"></span>
+          <span class="cert-dot"></span>
+        </div>
+        <button type="button" class="btn-secondary cert-nav-btn" id="certNextBtn" aria-label="Next certificate">
+          <span>Next →</span>
+        </button>
       </div>
     </div>
   </div>

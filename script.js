@@ -492,7 +492,7 @@
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       gsap.set(
-        '.hero-tag-badge, .hero-title, .hero-desc, .hero-cta-group, .hero-cta-group .btn-primary, .hero-cta-group .btn-secondary, .tech-strip, .hero-stage, #heroCodeCard',
+        '.hero-tag-badge, .hero-title, .role-roller-wrap, .hero-desc, .hero-cta-group, .hero-cta-group .btn-primary, .hero-cta-group .btn-secondary, .tech-strip, .hero-stage, #heroCodeCard',
         { opacity: 1, y: 0, clearProps: 'transform,opacity' }
       );
       return;
@@ -503,7 +503,7 @@
       defaults: { ease: 'power3.out', duration: 0.75 },
       onComplete: () => {
         gsap.set(
-          '.hero-tag-badge, .hero-title, .hero-desc, .hero-cta-group, .hero-cta-group .btn-primary, .hero-cta-group .btn-secondary, .tech-strip, .hero-stage, #heroCodeCard',
+          '.hero-tag-badge, .hero-title, .role-roller-wrap, .hero-desc, .hero-cta-group, .hero-cta-group .btn-primary, .hero-cta-group .btn-secondary, .tech-strip, .hero-stage, #heroCodeCard',
           { clearProps: 'transform,opacity' }
         );
       }
@@ -512,6 +512,7 @@
     heroTl
       .fromTo('.hero-tag-badge', { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, delay: 0.05, clearProps: 'transform,opacity' })
       .fromTo('.hero-title', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, clearProps: 'transform,opacity' }, '-=0.45')
+      .fromTo('.role-roller-wrap', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, clearProps: 'transform,opacity' }, '-=0.45')
       .fromTo('.hero-desc', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, clearProps: 'transform,opacity' }, '-=0.45')
       .fromTo(
         '.hero-cta-group .btn-primary, .hero-cta-group .btn-secondary',
@@ -571,17 +572,22 @@
       ease: 'power3.out'
     });
 
-    gsap.from('.tech-marquee-wrapper', {
-      scrollTrigger: {
-        trigger: '.tech-marquee-wrapper',
-        start: 'top 88%',
-        toggleActions: 'play none none none'
-      },
-      y: 30,
-      opacity: 0,
-      duration: 0.8,
-      ease: 'power2.out'
-    });
+    gsap.fromTo(
+      '.tech-marquee-wrapper',
+      { y: 24, opacity: 0 },
+      {
+        scrollTrigger: {
+          trigger: '.tech-marquee-wrapper',
+          start: 'top 88%',
+          once: true
+        },
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity'
+      }
+    );
 
     // Featured Projects Cards Reveal
     gsap.fromTo(
@@ -1248,7 +1254,7 @@
   // 13. Smooth Active Navbar Highlight Tracker
   // ==========================================================================
   function initActiveNavTracker() {
-    const sectionIds = ['hero', 'about', 'skills', 'projects', 'contact-block'];
+    const sectionIds = ['hero', 'about', 'journey', 'skills', 'projects', 'contact-block'];
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -1305,7 +1311,366 @@
   }
 
   // ==========================================================================
-  // 14. Orchestrated Master Init
+  // 14. Hero Glassmorphic Vertical Slot-Roller Role Pill
+  // ==========================================================================
+  function initRoleSlotRoller() {
+    const pill = document.getElementById('roleRollerPill');
+    const track = document.getElementById('roleRollerTrack');
+    const counter = document.getElementById('roleRollerCounter');
+
+    if (!pill || !track || !counter) return;
+
+    const totalRoles = 4;
+    const itemHeight = 32;
+    let currentStep = 0; // 0..3 are the 4 roles; 4 is the seamless clone of role 0
+    let isRolling = false;
+    let isHovered = false;
+    let cycleTimer = null;
+    let settleTimer = null;
+
+    function formatCounter(step) {
+      const displayIndex = (step % totalRoles) + 1;
+      return `${String(displayIndex).padStart(2, '0')} / ${String(totalRoles).padStart(2, '0')}`;
+    }
+
+    function clearPendingTimer() {
+      if (cycleTimer) {
+        clearTimeout(cycleTimer);
+        cycleTimer = null;
+      }
+    }
+
+    function scheduleNextRoll(delayMs = 2600) {
+      clearPendingTimer();
+      if (document.hidden || isHovered) return;
+      cycleTimer = setTimeout(() => {
+        rollToNext();
+      }, delayMs);
+    }
+
+    function rollToNext() {
+      if (isRolling) return;
+      clearPendingTimer();
+      isRolling = true;
+
+      currentStep += 1;
+      track.classList.remove('no-transition');
+      track.style.transform = `translate3d(0, -${currentStep * itemHeight}px, 0)`;
+      counter.textContent = formatCounter(currentStep);
+
+      if (settleTimer) clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        if (currentStep >= totalRoles) {
+          // Silently snap from cloned first item back to real index 0
+          currentStep = 0;
+          track.classList.add('no-transition');
+          track.style.transform = 'translate3d(0, 0, 0)';
+          void track.offsetWidth;
+          track.classList.remove('no-transition');
+        }
+        isRolling = false;
+        scheduleNextRoll(2600);
+      }, 520);
+    }
+
+    pill.addEventListener('click', () => {
+      if (isRolling) return;
+      rollToNext();
+    });
+
+    pill.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (!isRolling) rollToNext();
+      }
+    });
+
+    pill.addEventListener('mouseenter', () => {
+      isHovered = true;
+      clearPendingTimer();
+    });
+
+    pill.addEventListener('mouseleave', () => {
+      isHovered = false;
+      if (!isRolling) {
+        scheduleNextRoll(1200);
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        clearPendingTimer();
+      } else if (!isRolling && !isHovered) {
+        scheduleNextRoll(1000);
+      }
+    });
+
+    counter.textContent = formatCounter(0);
+    scheduleNextRoll(2400);
+  }
+
+  // ==========================================================================
+  // 15. Interactive Hanging Pull-Cord Ambient Glow Toggle
+  // ==========================================================================
+  function initPullCordToggle() {
+    const pullBtn = document.getElementById('pullCordBtn');
+    const tooltip = document.getElementById('pullCordTooltip');
+    if (!pullBtn) return;
+
+    let glowActive = false;
+
+    function updateGlowUI() {
+      document.body.classList.toggle('ambient-glow-mode', glowActive);
+      pullBtn.setAttribute('aria-pressed', String(glowActive));
+      if (tooltip) {
+        tooltip.textContent = glowActive ? 'Glow: On' : 'Glow: Off';
+      }
+    }
+
+    pullBtn.addEventListener('click', () => {
+      pullBtn.classList.add('is-pulling');
+      setTimeout(() => {
+        pullBtn.classList.remove('is-pulling');
+      }, 240);
+
+      glowActive = !glowActive;
+      updateGlowUI();
+    });
+  }
+
+  // ==========================================================================
+  // 16. "Let's Go Back in Time" Sticky Milestone Timeline (#journey)
+  // ==========================================================================
+  function initJourneyTimeline() {
+    const yearEl = document.getElementById('journeyActiveYear');
+    const cards = Array.from(document.querySelectorAll('.journey-card'));
+    const dots = Array.from(document.querySelectorAll('.journey-dot'));
+
+    if (!yearEl || !cards.length) return;
+
+    let activeYear = cards[0].getAttribute('data-year') || '2026';
+
+    function setActiveMilestone(year) {
+      if (!year) return;
+
+      cards.forEach((c) => {
+        c.classList.toggle('is-active', c.getAttribute('data-year') === year);
+      });
+
+      dots.forEach((d) => {
+        d.classList.toggle('active', d.getAttribute('data-year') === year);
+      });
+
+      if (year !== activeYear) {
+        activeYear = year;
+        yearEl.classList.add('is-changing');
+        setTimeout(() => {
+          yearEl.textContent = year;
+          yearEl.classList.remove('is-changing');
+        }, 150);
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const year = entry.target.getAttribute('data-year');
+              setActiveMilestone(year);
+            }
+          });
+        },
+        {
+          rootMargin: '-32% 0px -48% 0px',
+          threshold: 0.1
+        }
+      );
+
+      cards.forEach((card) => observer.observe(card));
+    }
+
+    // Hovering a card also previews its era cleanly
+    cards.forEach((card) => {
+      card.addEventListener('mouseenter', () => {
+        setActiveMilestone(card.getAttribute('data-year'));
+      });
+    });
+  }
+
+  // ==========================================================================
+  // 17. Interactive Fan-Out Certificates Folder & Preview Modal
+  // ==========================================================================
+  function initCertificatesFolder() {
+    const folderStage = document.getElementById('certFolderStage');
+    const sheets = Array.from(document.querySelectorAll('.cert-sheet'));
+    const modal = document.getElementById('certPreviewModal');
+    const closeBtn = document.getElementById('closeCertModalBtn');
+    const prevBtn = document.getElementById('certPrevBtn');
+    const nextBtn = document.getElementById('certNextBtn');
+
+    if (!sheets.length || !modal) return;
+
+    const categoryEl = document.getElementById('certModalCategory');
+    const counterEl = document.getElementById('certModalCounter');
+    const emblemEl = document.getElementById('certModalEmblem');
+    const issuerEl = document.getElementById('certModalIssuer');
+    const titleEl = document.getElementById('certModalTitle');
+    const descEl = document.getElementById('certModalDesc');
+    const tagsEl = document.getElementById('certModalTags');
+    const dots = Array.from(document.querySelectorAll('#certModalDots .cert-dot'));
+
+    const certificates = [
+      {
+        title: 'Microsoft Azure Fundamentals',
+        issuer: 'Microsoft',
+        emblem: 'AZ',
+        category: 'CLOUD COMPUTING',
+        desc: 'Validated foundational knowledge of cloud concepts, core Microsoft Azure architectural components, cloud security, privacy, compliance, and pricing models.',
+        tags: ['Microsoft Azure', 'Cloud Architecture', 'Security & Governance', 'IaaS / PaaS / SaaS']
+      },
+      {
+        title: 'Google Cloud Data Analytics',
+        issuer: 'Google Cloud',
+        emblem: 'GC',
+        category: 'DATA & ANALYTICS',
+        desc: 'Hands-on grounding in modern cloud data pipelines, BigQuery analytics workflows, data warehousing principles, and cloud-scale business intelligence.',
+        tags: ['Google Cloud', 'Data Analytics', 'BigQuery', 'Cloud Pipelines']
+      },
+      {
+        title: 'Oracle Cloud Essentials',
+        issuer: 'Oracle',
+        emblem: 'OC',
+        category: 'CLOUD INFRASTRUCTURE',
+        desc: 'Core proficiency in Oracle Cloud Infrastructure (OCI) compute, networking, storage fundamentals, identity management, and enterprise cloud deployment.',
+        tags: ['Oracle Cloud (OCI)', 'Compute & Networking', 'IAM Security', 'Cloud Essentials']
+      },
+      {
+        title: 'Introduction to HTML',
+        issuer: 'Web Foundations',
+        emblem: 'H5',
+        category: 'FRONTEND ENGINEERING',
+        desc: 'Strong mastery of semantic HTML5 document structure, accessible markup, responsive media elements, and modern web standards for high-craft UI engineering.',
+        tags: ['Semantic HTML5', 'Web Accessibility', 'DOM Structure', 'SEO Markup']
+      }
+    ];
+
+    let activeIndex = 0;
+
+    function renderCertificate(index) {
+      activeIndex = (index + certificates.length) % certificates.length;
+      const cert = certificates[activeIndex];
+
+      if (categoryEl) categoryEl.textContent = cert.category;
+      if (counterEl) counterEl.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(certificates.length).padStart(2, '0')}`;
+      if (emblemEl) emblemEl.textContent = cert.emblem;
+      if (issuerEl) issuerEl.textContent = cert.issuer;
+      if (titleEl) titleEl.textContent = cert.title;
+      if (descEl) descEl.textContent = cert.desc;
+
+      if (tagsEl) {
+        tagsEl.innerHTML = cert.tags
+          .map((t) => `<span class="cert-modal-tag">${t}</span>`)
+          .join('');
+      }
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === activeIndex);
+      });
+    }
+
+    function openModal(index) {
+      renderCertificate(index);
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (lenisInstance) lenisInstance.stop();
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lenisInstance) lenisInstance.start();
+    }
+
+    sheets.forEach((sheet) => {
+      sheet.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const idx = parseInt(sheet.getAttribute('data-cert-index'), 10) || 0;
+        openModal(idx);
+      });
+    });
+
+    if (folderStage) {
+      folderStage.addEventListener('click', (e) => {
+        if (e.target.closest('.cert-sheet')) return;
+        openModal(activeIndex);
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => renderCertificate(activeIndex - 1));
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => renderCertificate(activeIndex + 1));
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeModal);
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') renderCertificate(activeIndex - 1);
+      if (e.key === 'ArrowRight') renderCertificate(activeIndex + 1);
+    });
+  }
+
+  // ==========================================================================
+  // 18. Editorial Footer: Live Bhubaneswar (IST) Clock & Back to Top
+  // ==========================================================================
+  function initEditorialFooter() {
+    const clockEl = document.getElementById('istClockTime');
+    const backToTopBtn = document.getElementById('backToTopBtn');
+
+    if (clockEl) {
+      const formatter = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      });
+
+      function updateClock() {
+        clockEl.textContent = `${formatter.format(new Date()).toUpperCase()} IST`;
+      }
+
+      updateClock();
+      setInterval(updateClock, 1000);
+    }
+
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', () => {
+        if (lenisInstance) {
+          lenisInstance.scrollTo(0, { duration: 1.2 });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    }
+  }
+
+  // ==========================================================================
+  // 19. Orchestrated Master Init
   // ==========================================================================
   function init() {
     initSmoothScroll();
@@ -1322,6 +1687,11 @@
     initStatCounters();
     initTextScramble();
     initActiveNavTracker();
+    initRoleSlotRoller();
+    initPullCordToggle();
+    initJourneyTimeline();
+    initCertificatesFolder();
+    initEditorialFooter();
   }
 
   if (document.readyState === 'loading') {
