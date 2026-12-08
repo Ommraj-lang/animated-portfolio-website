@@ -1322,10 +1322,10 @@
 
     const totalRoles = 4;
     const itemHeight = 32;
+    const INTERVAL_MS = 2500;
     let currentStep = 0; // 0..3 are the 4 roles; 4 is the seamless clone of role 0
     let isRolling = false;
-    let isHovered = false;
-    let cycleTimer = null;
+    let autoInterval = null;
     let settleTimer = null;
 
     function formatCounter(step) {
@@ -1333,24 +1333,8 @@
       return `${String(displayIndex).padStart(2, '0')} / ${String(totalRoles).padStart(2, '0')}`;
     }
 
-    function clearPendingTimer() {
-      if (cycleTimer) {
-        clearTimeout(cycleTimer);
-        cycleTimer = null;
-      }
-    }
-
-    function scheduleNextRoll(delayMs = 2600) {
-      clearPendingTimer();
-      if (document.hidden || isHovered) return;
-      cycleTimer = setTimeout(() => {
-        rollToNext();
-      }, delayMs);
-    }
-
     function rollToNext() {
-      if (isRolling) return;
-      clearPendingTimer();
+      if (isRolling || document.hidden) return;
       isRolling = true;
 
       currentStep += 1;
@@ -1369,44 +1353,32 @@
           track.classList.remove('no-transition');
         }
         isRolling = false;
-        scheduleNextRoll(2600);
       }, 520);
     }
 
-    pill.addEventListener('click', () => {
+    function startAutoInterval() {
+      if (autoInterval) clearInterval(autoInterval);
+      autoInterval = setInterval(rollToNext, INTERVAL_MS);
+    }
+
+    function handleManualAdvance() {
       if (isRolling) return;
       rollToNext();
-    });
+      // Reset the 2500ms interval so it never double-jumps right after a click
+      startAutoInterval();
+    }
+
+    pill.addEventListener('click', handleManualAdvance);
 
     pill.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        if (!isRolling) rollToNext();
-      }
-    });
-
-    pill.addEventListener('mouseenter', () => {
-      isHovered = true;
-      clearPendingTimer();
-    });
-
-    pill.addEventListener('mouseleave', () => {
-      isHovered = false;
-      if (!isRolling) {
-        scheduleNextRoll(1200);
-      }
-    });
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        clearPendingTimer();
-      } else if (!isRolling && !isHovered) {
-        scheduleNextRoll(1000);
+        handleManualAdvance();
       }
     });
 
     counter.textContent = formatCounter(0);
-    scheduleNextRoll(2400);
+    startAutoInterval();
   }
 
   // ==========================================================================
